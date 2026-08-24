@@ -1,0 +1,152 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SentinelAI - IT Incident Detection Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="header">
+        <div class="brand">
+            <div class="shield">🛡️</div>
+            <div>
+                <h1>SentinelAI</h1>
+                <p>AI-Powered IT Incident Detection Dashboard</p>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+        <section class="status-panel">
+            <div class="status-item">
+                <span id="backendDot" class="status-dot"></span>
+                <div>
+                    <h2>Backend Status</h2>
+                    <p id="backendStatus">CHECKING...</p>
+                </div>
+            </div>
+
+            <div class="status-item">
+                <span id="databaseDot" class="status-dot"></span>
+                <div>
+                    <h2>PostgreSQL Status</h2>
+                    <p id="databaseStatus">CHECKING...</p>
+                </div>
+            </div>
+
+            <div class="status-item">
+                <div>
+                    <h2>Last Updated</h2>
+                    <p id="lastUpdated">--</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="card">
+            <h2 class="section-title">📊 Severity Distribution</h2>
+
+            <div class="severity-row">
+                <strong>HIGH</strong>
+                <div class="severity-track">
+                    <div id="highBar" class="severity-fill high"></div>
+                </div>
+                <strong id="highCount">0</strong>
+            </div>
+
+            <div class="severity-row">
+                <strong>MEDIUM</strong>
+                <div class="severity-track">
+                    <div id="mediumBar" class="severity-fill medium"></div>
+                </div>
+                <strong id="mediumCount">0</strong>
+            </div>
+
+            <div class="severity-row">
+                <strong>LOW</strong>
+                <div class="severity-track">
+                    <div id="lowBar" class="severity-fill low"></div>
+                </div>
+                <strong id="lowCount">0</strong>
+            </div>
+        </section>
+
+        <section class="card">
+            <h2 class="section-title">📈 Incident Activity</h2>
+            <div id="activityChart" class="activity-chart"></div>
+        </section>
+
+        <section class="card">
+            <div class="recent-header">
+                <h2 class="section-title">Recent Incidents</h2>
+                <div class="filters">
+                    <input id="searchInput" type="text" placeholder="🔎 Search incidents...">
+                    <select id="severityFilter">
+                        <option value="ALL">All Severities</option>
+                        <option value="HIGH">High</option>
+                        <option value="MEDIUM">Medium</option>
+                        <option value="LOW">Low</option>
+                    </select>
+                </div>
+            </div>
+
+            <div id="incidentList" class="incident-list"></div>
+
+            <div class="buttons">
+                <button id="refreshBtn" class="btn refresh">🔄 Refresh</button>
+                <button id="analyzeBtn" class="btn analyze">🔍 Analyze Logs</button>
+            </div>
+        </section>
+    </main>
+
+    <div id="modal" class="modal hidden">
+        <div class="modal-box">
+            <button id="closeModal" class="close-btn">✕</button>
+            <h2>🚨 Incident Details</h2>
+
+            <div class="detail-row">
+                <span>Incident ID</span>
+                <strong id="detailId"></strong>
+            </div>
+            <div class="detail-row">
+                <span>Type</span>
+                <strong id="detailType"></strong>
+            </div>
+            <div class="detail-row">
+                <span>Severity</span>
+                <strong id="detailSeverity"></strong>
+            </div>
+
+            <div class="detail-section">
+                <h3>📝 Log Message</h3>
+                <div id="detailLog" class="detail-box"></div>
+            </div>
+
+            <div class="detail-section">
+                <h3>💡 Recommended Action</h3>
+                <div id="detailAction" class="detail-box"></div>
+            </div>
+
+            <div class="detail-section">
+                <h3>🤖 AI Analysis</h3>
+                <div id="detailAnalysis" class="detail-box"></div>
+            </div>
+
+            <div class="detail-section">
+                <h3>🔎 Possible Cause</h3>
+                <div id="detailCause" class="detail-box"></div>
+            </div>
+
+            <div class="detail-section">
+                <h3>⚠️ Risk Level</h3>
+                <div id="detailRisk" class="risk-box"></div>
+            </div>
+        </div>
+    </div>
+
+    <div id="toast" class="toast hidden"></div>
+
+    <script src="script.js"></script>
+</body>
+</html>

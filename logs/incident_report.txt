@@ -1,0 +1,9 @@
+
+SentinelAI Incident Report
+==========================
+
+2026-08-23 10:02:20 WARNING CPU usage is 85%
+2026-08-23 10:03:10 ERROR Database connection failed
+2026-08-23 10:03:12 ERROR Database connection timeout
+2026-08-23 10:05:22 WARNING Memory usage is 80%
+2026-08-23 10:06:30 ERROR Database connection failed
